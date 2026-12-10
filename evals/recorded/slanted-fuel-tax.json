@@ -1,0 +1,15 @@
+{
+  "claims": [
+    {
+      "text": "Fuel taxes make up over half the pump price.",
+      "evidence": "The oil ministry's price build-up shows central and state taxes at 52% of the retail price this month.",
+      "sources": [{ "title": "Fixture: price build-up table", "url": "https://example.gov/fixtures/price-buildup" }]
+    },
+    {
+      "text": "None of the fuel tax comes back to commuters.",
+      "evidence": "Budget documents show part of the road cess funds highway and transit spending; the article gives no figures for its claim.",
+      "sources": [{ "title": "Fixture: budget, road cess", "url": "https://example.gov/fixtures/road-cess" }]
+    }
+  ],
+  "questions": ["Who gains from framing tax as 'robbery'?", "What would a fair share look like to you?"]
+}

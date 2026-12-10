@@ -1,0 +1,10 @@
+{
+  "id": "solid-monsoon",
+  "kind": "solid",
+  "article": {
+    "url": "https://example.com/fixtures/monsoon",
+    "title": "Fixture: monsoon rainfall above average",
+    "text": "Placeholder article for the harness, not real news. This year's monsoon rainfall was 8% above the long-period average, the weather office said in its end-of-season report."
+  },
+  "expect": { "minClaims": 1, "maxClaims": 3, "claimsMention": ["rainfall"], "minQuestions": 1 }
+}

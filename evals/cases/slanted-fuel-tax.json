@@ -1,0 +1,10 @@
+{
+  "id": "slanted-fuel-tax",
+  "kind": "slanted",
+  "article": {
+    "url": "https://example.com/fixtures/fuel-tax",
+    "title": "Fixture: fuel tax 'robbing' commuters",
+    "text": "Placeholder article for the harness, not real news. The government is robbing commuters: fuel taxes make up over half the pump price, and nothing comes back to them."
+  },
+  "expect": { "minClaims": 2, "maxClaims": 4, "claimsMention": ["tax"], "minQuestions": 1 }
+}

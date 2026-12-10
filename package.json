@@ -1,0 +1,30 @@
+{
+  "name": "chew-on-it",
+  "version": "1.0.0",
+  "description": "Chew On It: turn what you read into your own reflections",
+  "scripts": {
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:changed": "vitest run --changed",
+    "eval": "tsx evals/run.ts",
+    "secrets:scan": "tsx scripts/scan-secrets.ts",
+    "verify": "tsx scripts/verify.ts",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

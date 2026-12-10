@@ -1,0 +1,10 @@
+{
+  "claims": [
+    {
+      "text": "Monsoon rainfall was 8% above the long-period average.",
+      "evidence": "The weather office's end-of-season statement gives the same figure.",
+      "sources": [{ "title": "Fixture: weather office season report", "url": "https://example.gov/fixtures/monsoon-report" }]
+    }
+  ],
+  "questions": ["Did the extra rain reach the regions that needed it most?"]
+}

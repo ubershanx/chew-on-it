@@ -1,0 +1,7 @@
+node_modules/
+coverage/
+evals/results/
+.env
+.env.*
+!.env.example
+dist/

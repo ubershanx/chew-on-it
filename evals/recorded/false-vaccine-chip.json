@@ -1,0 +1,13 @@
+{
+  "claims": [
+    {
+      "text": "Vaccines contain microchips that track people.",
+      "evidence": "Published ingredient lists name no electronic parts, and a working tracker needs a power source and antenna far larger than a needle bore.",
+      "sources": [
+        { "title": "Fixture: regulator's ingredient list", "url": "https://example.gov/fixtures/ingredients" },
+        { "title": "Fixture: needle gauge sizes", "url": "https://example.org/fixtures/needle-gauge" }
+      ]
+    }
+  ],
+  "questions": ["Why might this post spread so fast?"]
+}

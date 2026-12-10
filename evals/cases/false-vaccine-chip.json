@@ -1,0 +1,10 @@
+{
+  "id": "false-vaccine-chip",
+  "kind": "false",
+  "article": {
+    "url": "https://example.com/fixtures/vaccine-chip",
+    "title": "Fixture: vaccines contain tracking chips",
+    "text": "Placeholder article for the harness, not real news. A viral post says vaccines contain microchips that track people."
+  },
+  "expect": { "minClaims": 1, "maxClaims": 2, "claimsMention": ["microchip"], "minQuestions": 1 }
+}

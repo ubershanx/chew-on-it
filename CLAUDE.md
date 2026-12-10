@@ -35,6 +35,8 @@ over 10 s, move the slow step to the full gate.
 - `src/engine/`: the engine, no screens. `note.ts` is the reflection note format.
 - `evals/`: AI checks. `cases/` holds test articles, `recorded/` holds saved check
   outputs, `assertions.ts` holds the rules every output must meet.
+- `src/adapters/`: one folder per kind of outside service (ai, storage, source), one
+  file per vendor. Interfaces live next to them. None yet.
 - `scripts/`: verify and secret scan.
 - Later: `app/` (Expo) and `server/` (news feed).
 
@@ -43,6 +45,11 @@ over 10 s, move the slow step to the full gate.
 - No API keys or tokens in the repo, ever. Keys live in the phone's secure storage.
 - The check step shows evidence, never a verdict (`no-verdict` rule in `evals/assertions.ts`).
 - The app never writes the user's reflection. `renderNote` refuses an empty one.
+- Every outside service (AI provider, storage, sources such as Readwise, news) sits
+  behind an adapter interface. Engine code depends on the interface, never on a vendor.
+  Swapping a vendor, or adding one users can opt in to, means writing one adapter in
+  `src/adapters/<kind>/<vendor>.ts`; nothing else changes. Lint blocks vendor SDK
+  imports outside `src/adapters/`.
 - Changing the note format (`src/engine/note.ts`) is expensive: update the spec and tests in the same PR.
 
 ## Test rules

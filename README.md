@@ -5,8 +5,9 @@ own Notion or Google Drive. Nothing user-facing is built yet; this repo starts w
 the engine's note format and the test harness.
 
 ```sh
-npm install        # also turns on the pre-push hook
-npm run verify     # secrets, types, lint, tests, evals
+npm install           # also turns on the pre-push hook
+npm run verify:fast   # after every edit: types, lint, changed tests (<10 s)
+npm run verify:full   # before done: secrets, all tests, evals, build
 ```
 
 See `CLAUDE.md` for commands and rules.

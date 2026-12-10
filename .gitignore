@@ -4,3 +4,4 @@ evals/results/
 .env
 .env.*
 !.env.example
+dist/

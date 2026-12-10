@@ -7,11 +7,13 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:changed": "vitest run --changed",
+    "test:changed": "vitest run --changed --passWithNoTests",
     "eval": "tsx evals/run.ts",
     "secrets:scan": "tsx scripts/scan-secrets.ts",
-    "verify": "tsx scripts/verify.ts",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "build": "tsc -p tsconfig.build.json",
+    "verify:fast": "tsx scripts/verify.ts fast",
+    "verify:full": "tsx scripts/verify.ts full"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

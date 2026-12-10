@@ -11,18 +11,24 @@ input: commands, rules and gotchas.
 
 ## Commands
 
-| What | Command | When |
-|---|---|---|
-| Everything | `npm run verify` | Before saying a change is done. Paste its summary in the PR. |
-| Tests touching changed files | `npm run test:changed` | After each small change (Phase 4). |
-| One test file | `npx vitest run path/to/file.test.ts` | While fixing one failure. |
-| Type check | `npm run typecheck` | |
-| Lint | `npm run lint` | |
-| AI evals | `npm run eval` (`-- --case <id>` for one) | After any prompt or check-step change. |
-| Secret scan | `npm run secrets:scan` | Runs inside verify. |
+Two gates keep agent loops fast:
+
+| Gate | Command | When | Runs |
+|---|---|---|---|
+| Fast | `npm run verify:fast` | After every edit (Phase 4). Budget: 10 s. | type check, lint, tests for changed files |
+| Full | `npm run verify:full` | Once in adversarial review (Phase 5), before saying done. Paste its summary in the PR. | secret scan, type check, lint, all tests, evals, build |
+
+Single steps, while fixing one failure:
+
+| What | Command |
+|---|---|
+| One test file | `npx vitest run path/to/file.test.ts` |
+| One eval case | `npm run eval -- --case <id>` |
+| Type check / lint / build | `npm run typecheck` / `npm run lint` / `npm run build` |
 
 `npm install` also turns on the pre-push hook (`.githooks/pre-push`), which runs
-`npm run verify`. CI runs the same command on every PR.
+`verify:full`. CI runs `verify:full` on every PR. If `verify:fast` warns that it went
+over 10 s, move the slow step to the full gate.
 
 ## Layout
 

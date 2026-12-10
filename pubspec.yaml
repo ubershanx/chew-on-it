@@ -1,0 +1,12 @@
+name: chew_on_it
+description: Workspace root. Holds the harness (tool/), the AI evals (evals/) and their tests.
+publish_to: none
+environment:
+  sdk: ^3.14.0
+workspace:
+  - packages/engine
+dependencies:
+  engine: any
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0

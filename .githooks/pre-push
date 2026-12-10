@@ -1,4 +1,4 @@
 #!/bin/sh
-# Runs the full verification before anything leaves this machine.
+# Runs the full gate before anything leaves this machine.
 # Skip in an emergency with: git push --no-verify  (CI still runs it).
-npm run -s verify:full
+dart run tool/verify.dart full

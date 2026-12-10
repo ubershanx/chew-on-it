@@ -1,8 +1,8 @@
 # Chew On It: repo rules
 
 Phone app that turns what you read into your own reflections, saved to your own
-Notion or Google Drive. Product vision lives in Notion ("Second brain app: one-page
-spec"); build specs live here, next to the code.
+Notion or Google Drive. Built with Flutter (Dart). Product vision lives in Notion
+("Second brain app: one-page spec"); build specs live here, next to the code.
 
 ## How to work
 
@@ -15,49 +15,56 @@ Two gates keep agent loops fast:
 
 | Gate | Command | When | Runs |
 |---|---|---|---|
-| Fast | `npm run verify:fast` | After every edit (Phase 4). Budget: 10 s. | type check, lint, tests for changed files |
-| Full | `npm run verify:full` | Once in adversarial review (Phase 5), before saying done. Paste its summary in the PR. | secret scan, type check, lint, all tests, evals, build |
+| Fast | `dart run tool/verify.dart fast` | After every edit (Phase 4). Budget: 10 s. | format, analyze, guards, tests of packages with changed files |
+| Full | `dart run tool/verify.dart full` | Once in adversarial review (Phase 5), before saying done. Paste its summary in the PR. | secret scan, format, analyze, guards, all tests, evals |
 
 Single steps, while fixing one failure:
 
 | What | Command |
 |---|---|
-| One test file | `npx vitest run path/to/file.test.ts` |
-| One eval case | `npm run eval -- --case <id>` |
-| Type check / lint / build | `npm run typecheck` / `npm run lint` / `npm run build` |
+| One test file | `dart test packages/engine/test/note_test.dart` (run from that package's folder) |
+| One eval case | `dart run tool/eval.dart --case <id>` |
+| Format / analyze | `dart format .` / `dart analyze --fatal-infos` |
+| Repo guards | `dart run tool/guards.dart` |
 
-`npm install` also turns on the pre-push hook (`.githooks/pre-push`), which runs
-`verify:full`. CI runs `verify:full` on every PR. If `verify:fast` warns that it went
-over 10 s, move the slow step to the full gate.
+First time on a machine: `dart pub get`, then `git config core.hooksPath .githooks` to
+turn on the pre-push hook, which runs the full gate. CI runs the full gate on every PR.
+If the fast gate warns that it went over 10 s, move the slow step to the full gate.
 
 ## Layout
 
-- `src/engine/`: the engine, no screens. `note.ts` is the reflection note format.
-- `evals/`: AI checks. `cases/` holds test articles, `recorded/` holds saved check
-  outputs, `assertions.ts` holds the rules every output must meet.
-- `src/adapters/`: one folder per kind of outside service (ai, storage, source), one
-  file per vendor. Interfaces live next to them. None yet.
-- `scripts/`: verify and secret scan.
-- Later: `app/` (Expo) and `server/` (news feed).
+A Dart pub workspace.
+
+- `packages/engine/`: the reflection loop, no screens. `lib/src/note.dart` is the
+  reflection note format.
+- `packages/engine/lib/src/adapters/`: one folder per kind of outside service (ai,
+  storage, source), one file per vendor. Interfaces live next to them. None yet.
+- `lib/evals/` and `evals/`: AI checks. `evals/cases/` holds test articles,
+  `evals/recorded/` holds saved check outputs, `lib/evals/assertions.dart` holds the
+  rules every output must meet.
+- `tool/`: verify, eval runner, secret scan, guards.
+- Later: `app/` (Flutter, add it to `packages` in `tool/verify.dart` and to the
+  workspace) and `server/` (news feed). The full gate gets a Flutter build step then.
 
 ## Invariants
 
 - No API keys or tokens in the repo, ever. Keys live in the phone's secure storage.
-- The check step shows evidence, never a verdict (`no-verdict` rule in `evals/assertions.ts`).
-- The app never writes the user's reflection. `renderNote` refuses an empty one.
+- The check step shows evidence, never a verdict (`no-verdict` rule in `lib/evals/assertions.dart`).
+- The app summarizes the key points and asks questions, but never writes the user's
+  reflection. `renderNote` refuses an empty one.
 - Every outside service (AI provider, storage, sources such as Readwise, news) sits
   behind an adapter interface. Engine code depends on the interface, never on a vendor.
-  Swapping a vendor, or adding one users can opt in to, means writing one adapter in
-  `src/adapters/<kind>/<vendor>.ts`; nothing else changes. Lint blocks vendor SDK
-  imports outside `src/adapters/`.
-- Changing the note format (`src/engine/note.ts`) is expensive: update the spec and tests in the same PR.
+  Swapping a vendor, or adding one users can opt in to, means writing one adapter;
+  nothing else changes. `tool/guards.dart` blocks vendor package imports outside
+  `lib/src/adapters/`; add each new vendor package to its list.
+- Changing the note format (`note.dart`) is expensive: update the spec and tests in the same PR.
 
 ## Test rules
 
 - Tests first (Phase 3). Show the failing run before the fix.
-- No `.skip`, `.only` or `.todo` in tests; lint and vitest block them.
+- No `skip:`, `@Skip`, `solo:` or `@Solo` in tests; the guards block them.
 - An eval that can't run is a failure, never a skip.
-- New AI behavior: add a rule to `assertions.ts` with a test, add or update a case in
+- New AI behavior: add a rule to `assertions.dart` with a test, add or update a case in
   `evals/cases/`, then change the prompt.
 
 ## Adding an eval case
@@ -65,10 +72,12 @@ over 10 s, move the slow step to the full gate.
 1. Add `evals/cases/<id>.json` (kind: solid, slanted or false; see existing cases).
 2. Record the check output in `evals/recorded/<id>.json`. Until a live AI provider
    exists, write it by hand from what a good answer looks like.
-3. `npm run eval -- --case <id>`.
+3. `dart run tool/eval.dart --case <id>`.
 
 The three current cases are placeholders. The spec calls for about 20 real articles.
 
 ## Harness rules learned
 
-Phase 6 adds one or two lines here when a run hits a gotcha. None yet.
+Phase 6 adds one or two lines here when a run hits a gotcha.
+
+- Analyzer infos fail the gate (`--fatal-infos`); run `dart format .` and `dart analyze` before the fast gate to save a loop.
